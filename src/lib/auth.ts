@@ -14,7 +14,7 @@ const mongoClient = new MongoClient(mongoUri);
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
-  database: mongodbAdapter(mongoClient.db(), {
+  database: mongodbAdapter(mongoClient.db('pizzahub'), {
     client: mongoClient,
     usePlural: true,
   }),

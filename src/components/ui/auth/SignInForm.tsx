@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
+
 
 export function SignInForm() {
   const router = useRouter();
@@ -26,7 +28,7 @@ export function SignInForm() {
         setError(error.message ?? "Unable to sign in.");
         return;
       }
-
+    toast.success("Signed in successfully!");
       router.replace("/");
       router.refresh();
     } catch {

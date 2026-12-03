@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 export function SignUpForm() {
   const router = useRouter();
@@ -38,7 +39,7 @@ export function SignUpForm() {
         setError(error.message ?? "Unable to create your account.");
         return;
       }
-
+toast.success("Your PizzaHub account was created!");
       router.replace("/");
       router.refresh();
     } catch {
